@@ -28,9 +28,9 @@ User Name Prompt: validates that the user enters a name before proceeding
   - Two-factor authentication (2FA)
   - Privacy and social media
   - Online scams
-- ✅ **Input Validation** - handles empty input and unrecognised queries gracefully
-- 🎨 **Colour-coded Output** - different colours for chatbot vs user messages
-- ⚙️ **CI/CD** - GitHub Actions workflow runs a .NET build check on every push
+  **Input Validation** - handles empty input and unrecognised queries gracefully
+  **Colour-coded Output** - different colours for chatbot vs user messages
+  **CI/CD** - GitHub Actions workflow runs a .NET build check on every push
 
 ## How to Use
 
