@@ -1,358 +1,136 @@
 ﻿using System;
 using System.Collections;
-using System.IO;
 
 namespace soundPlayer
 {
     public class chats
     {
-        //global arrays
+        // Global arrays
         ArrayList answers = new ArrayList();
         ArrayList ignoring = new ArrayList();
 
-
-        //method to chat
         public void ai_chats(string name)
-        {//
+        {
+            // --- ANSWERS: keyword|response format ---
+            answers.Add("password|Use a strong password that is at least 8 characters long, includes uppercase and lowercase letters, numbers, and special symbols. Never reuse passwords across different sites.");
+            answers.Add("passwords|Use a strong password that is at least 8 characters long, includes uppercase and lowercase letters, numbers, and special symbols. Never reuse passwords across different sites.");
+            answers.Add("phishing|Phishing is when attackers send fake emails or messages to trick you into giving personal info. Never click on suspicious links or attachments from unknown senders.");
+            answers.Add("link|Be careful with links in emails or messages. Hover over a link to check its real destination before clicking. If it looks suspicious, do not click it.");
+            answers.Add("browsing|For safe browsing: always look for HTTPS in the website address, avoid downloading files from unknown sites, and keep your browser updated.");
+            answers.Add("safe|For safe browsing: always look for HTTPS in the website address, avoid downloading files from unknown sites, and keep your browser updated.");
+            answers.Add("https|HTTPS means the website encrypts your connection. Always check for HTTPS before entering personal information on any website.");
+            answers.Add("malware|Malware is malicious software designed to damage or gain unauthorised access to your device. Always use antivirus software and avoid downloading files from unknown sources.");
+            answers.Add("virus|A computer virus is a type of malware that spreads by attaching itself to files. Keep your antivirus software up to date to protect your device.");
+            answers.Add("firewall|A firewall monitors and controls incoming and outgoing network traffic. It acts as a barrier between your device and potential threats from the internet.");
+            answers.Add("2fa|Two-factor authentication (2FA) adds an extra layer of security by requiring a second form of verification beyond just your password. Always enable it where possible.");
+            answers.Add("authentication|Two-factor authentication (2FA) adds an extra layer of security by requiring a second form of verification beyond just your password. Always enable it where possible.");
+            answers.Add("privacy|Protect your privacy online by limiting what personal information you share, reviewing app permissions, and using strong privacy settings on social media.");
+            answers.Add("social|Be careful about what you share on social media. Cybercriminals can use personal information to target you with scams or identity theft.");
+            answers.Add("scam|Scams often promise something too good to be true. If you receive an unexpected prize, offer, or urgent request for money or personal info, it is likely a scam.");
+            answers.Add("purpose|I am a Cybersecurity Awareness Chatbot. I can help you learn about staying safe online, including password safety, phishing, safe browsing, and more.");
+            answers.Add("ask|You can ask me about: passwords, phishing, safe browsing, malware, firewalls, two-factor authentication, privacy, and online scams.");
+            answers.Add("hello|Hello! I am your Cybersecurity Awareness Assistant. How can I help you stay safe online today?");
+            answers.Add("hi|Hello! I am your Cybersecurity Awareness Assistant. How can I help you stay safe online today?");
+            answers.Add("help|You can ask me about: passwords, phishing, safe browsing, malware, firewalls, two-factor authentication, privacy, and online scams.");
 
-            //now store the answers 
-            answers.Add("password must be 8 characters long");
-            answers.Add("phishing dont click on the link sent");
+            // --- STOPWORDS ---
+            ignoring.Add("what"); ignoring.Add("is"); ignoring.Add("about");
+            ignoring.Add("a"); ignoring.Add("above"); ignoring.Add("across");
+            ignoring.Add("after"); ignoring.Add("again"); ignoring.Add("all");
+            ignoring.Add("also"); ignoring.Add("am"); ignoring.Add("an");
+            ignoring.Add("and"); ignoring.Add("any"); ignoring.Add("are");
+            ignoring.Add("as"); ignoring.Add("at"); ignoring.Add("be");
+            ignoring.Add("been"); ignoring.Add("but"); ignoring.Add("by");
+            ignoring.Add("can"); ignoring.Add("could"); ignoring.Add("did");
+            ignoring.Add("do"); ignoring.Add("does"); ignoring.Add("for");
+            ignoring.Add("from"); ignoring.Add("had"); ignoring.Add("has");
+            ignoring.Add("have"); ignoring.Add("he"); ignoring.Add("her");
+            ignoring.Add("here"); ignoring.Add("him"); ignoring.Add("his");
+            ignoring.Add("how"); ignoring.Add("i"); ignoring.Add("if");
+            ignoring.Add("in"); ignoring.Add("it"); ignoring.Add("its");
+            ignoring.Add("me"); ignoring.Add("my"); ignoring.Add("no");
+            ignoring.Add("not"); ignoring.Add("of"); ignoring.Add("on");
+            ignoring.Add("or"); ignoring.Add("our"); ignoring.Add("out");
+            ignoring.Add("should"); ignoring.Add("so"); ignoring.Add("some");
+            ignoring.Add("that"); ignoring.Add("the"); ignoring.Add("their");
+            ignoring.Add("them"); ignoring.Add("then"); ignoring.Add("there");
+            ignoring.Add("these"); ignoring.Add("they"); ignoring.Add("this");
+            ignoring.Add("to"); ignoring.Add("too"); ignoring.Add("up");
+            ignoring.Add("us"); ignoring.Add("was"); ignoring.Add("we");
+            ignoring.Add("were"); ignoring.Add("will"); ignoring.Add("with");
+            ignoring.Add("would"); ignoring.Add("you"); ignoring.Add("your");
+            ignoring.Add("yours"); ignoring.Add("yourself"); ignoring.Add("tell");
+            ignoring.Add("me"); ignoring.Add("give"); ignoring.Add("more");
+            ignoring.Add("please"); ignoring.Add("know"); ignoring.Add("want");
 
-            //store ignore
-            ignoring.Add("what");
-            ignoring.Add("is");
-            ignoring.Add("about");
-            //ignoring questions
-            ignoring.Add("a");
-            ignoring.Add("about");
-            ignoring.Add("above");
-            ignoring.Add("across");
-            ignoring.Add("after");
-            ignoring.Add("afterwards");
-            ignoring.Add("again");
-            ignoring.Add("against");
-            ignoring.Add("all");
-            ignoring.Add("almost");
-            ignoring.Add("alone");
-            ignoring.Add("along");
-            ignoring.Add("already");
-            ignoring.Add("also");
-            ignoring.Add("although");
-            ignoring.Add("always");
-            ignoring.Add("am");
-            ignoring.Add("among");
-            ignoring.Add("amongst");
-            ignoring.Add("amount");
-            ignoring.Add("an");
-            ignoring.Add("and");
-            ignoring.Add("another");
-            ignoring.Add("any");
-            ignoring.Add("anyhow");
-            ignoring.Add("anyone");
-            ignoring.Add("anything");
-            ignoring.Add("anyway");
-            ignoring.Add("anywhere");
-            ignoring.Add("are");
-            ignoring.Add("around");
-            ignoring.Add("as");
-            ignoring.Add("at");
-            ignoring.Add("back");
-            ignoring.Add("be");
-            ignoring.Add("became");
-            ignoring.Add("because");
-            ignoring.Add("become");
-            ignoring.Add("becomes");
-            ignoring.Add("becoming");
-            ignoring.Add("been");
-            ignoring.Add("before");
-            ignoring.Add("beforehand");
-            ignoring.Add("behind");
-            ignoring.Add("being");
-            ignoring.Add("below");
-            ignoring.Add("beside");
-            ignoring.Add("besides");
-            ignoring.Add("between");
-            ignoring.Add("beyond");
-            ignoring.Add("both");
-            ignoring.Add("but");
-            ignoring.Add("by");
-            ignoring.Add("can");
-            ignoring.Add("cannot");
-            ignoring.Add("could");
-            ignoring.Add("did");
-            ignoring.Add("do");
-            ignoring.Add("does");
-            ignoring.Add("doing");
-            ignoring.Add("done");
-            ignoring.Add("down");
-            ignoring.Add("during");
-            ignoring.Add("each");
-            ignoring.Add("either");
-            ignoring.Add("else");
-            ignoring.Add("elsewhere");
-            ignoring.Add("enough");
-            ignoring.Add("etc");
-            ignoring.Add("even");
-            ignoring.Add("ever");
-            ignoring.Add("every");
-            ignoring.Add("everyone");
-            ignoring.Add("everything");
-            ignoring.Add("everywhere");
-            ignoring.Add("except");
-            ignoring.Add("few");
-            ignoring.Add("first");
-            ignoring.Add("for");
-            ignoring.Add("former");
-            ignoring.Add("formerly");
-            ignoring.Add("from");
-            ignoring.Add("further");
-            ignoring.Add("had");
-            ignoring.Add("has");
-            ignoring.Add("have");
-            ignoring.Add("having");
-            ignoring.Add("he");
-            ignoring.Add("hence");
-            ignoring.Add("her");
-            ignoring.Add("here");
-            ignoring.Add("hereafter");
-            ignoring.Add("hereby");
-            ignoring.Add("herein");
-            ignoring.Add("hereupon");
-            ignoring.Add("hers");
-            ignoring.Add("herself");
-            ignoring.Add("him");
-            ignoring.Add("himself");
-            ignoring.Add("his");
-            ignoring.Add("how");
-            ignoring.Add("however");
-            ignoring.Add("i");
-            ignoring.Add("if");
-            ignoring.Add("in");
-            ignoring.Add("indeed");
-            ignoring.Add("inside");
-            ignoring.Add("instead");
-            ignoring.Add("into");
-            ignoring.Add("is");
-            ignoring.Add("it");
-            ignoring.Add("its");
-            ignoring.Add("itself");
-            ignoring.Add("last");
-            ignoring.Add("later");
-            ignoring.Add("latter");
-            ignoring.Add("latterly");
-            ignoring.Add("least");
-            ignoring.Add("less");
-            ignoring.Add("lot");
-            ignoring.Add("many");
-            ignoring.Add("may");
-            ignoring.Add("me");
-            ignoring.Add("meanwhile");
-            ignoring.Add("might");
-            ignoring.Add("more");
-            ignoring.Add("moreover");
-            ignoring.Add("most");
-            ignoring.Add("mostly");
-            ignoring.Add("much");
-            ignoring.Add("must");
-            ignoring.Add("my");
-            ignoring.Add("myself");
-            ignoring.Add("name");
-            ignoring.Add("namely");
-            ignoring.Add("neither");
-            ignoring.Add("never");
-            ignoring.Add("nevertheless");
-            ignoring.Add("next");
-            ignoring.Add("no");
-            ignoring.Add("nobody");
-            ignoring.Add("none");
-            ignoring.Add("noone");
-            ignoring.Add("nor");
-            ignoring.Add("not");
-            ignoring.Add("nothing");
-            ignoring.Add("now");
-            ignoring.Add("nowhere");
-            ignoring.Add("of");
-            ignoring.Add("off");
-            ignoring.Add("often");
-            ignoring.Add("on");
-            ignoring.Add("once");
-            ignoring.Add("one");
-            ignoring.Add("only");
-            ignoring.Add("or");
-            ignoring.Add("other");
-            ignoring.Add("others");
-            ignoring.Add("otherwise");
-            ignoring.Add("ought");
-            ignoring.Add("our");
-            ignoring.Add("ours");
-            ignoring.Add("ourselves");
-            ignoring.Add("out");
-            ignoring.Add("outside");
-            ignoring.Add("over");
-            ignoring.Add("own");
-            ignoring.Add("part");
-            ignoring.Add("per");
-            ignoring.Add("perhaps");
-            ignoring.Add("please");
-            ignoring.Add("put");
-            ignoring.Add("rather");
-            ignoring.Add("re");
-            ignoring.Add("same");
-            ignoring.Add("see");
-            ignoring.Add("seem");
-            ignoring.Add("seemed");
-            ignoring.Add("seeming");
-            ignoring.Add("seems");
-            ignoring.Add("several");
-            ignoring.Add("she");
-            ignoring.Add("should");
-            ignoring.Add("show");
-            ignoring.Add("side");
-            ignoring.Add("since");
-            ignoring.Add("so");
-            ignoring.Add("some");
-            ignoring.Add("somehow");
-            ignoring.Add("someone");
-            ignoring.Add("something");
-            ignoring.Add("sometime");
-            ignoring.Add("sometimes");
-            ignoring.Add("somewhere");
-            ignoring.Add("still");
-            ignoring.Add("such");
-            ignoring.Add("take");
-            ignoring.Add("than");
-            ignoring.Add("that");
-            ignoring.Add("the");
-            ignoring.Add("their");
-            ignoring.Add("theirs");
-            ignoring.Add("them");
-            ignoring.Add("themselves");
-            ignoring.Add("then");
-            ignoring.Add("thence");
-            ignoring.Add("there");
-            ignoring.Add("thereafter");
-            ignoring.Add("thereby");
-            ignoring.Add("therefore");
-            ignoring.Add("therein");
-            ignoring.Add("thereupon");
-            ignoring.Add("these");
-            ignoring.Add("they");
-            ignoring.Add("this");
-            ignoring.Add("those");
-            ignoring.Add("though");
-            ignoring.Add("through");
-            ignoring.Add("throughout");
-            ignoring.Add("thru");
-            ignoring.Add("thus");
-            ignoring.Add("to");
-            ignoring.Add("together");
-            ignoring.Add("too");
-            ignoring.Add("toward");
-            ignoring.Add("towards");
-            ignoring.Add("under");
-            ignoring.Add("unless");
-            ignoring.Add("until");
-            ignoring.Add("up");
-            ignoring.Add("upon");
-            ignoring.Add("us");
-            ignoring.Add("used");
-            ignoring.Add("very");
-            ignoring.Add("via");
-            ignoring.Add("was");
-            ignoring.Add("we");
-            ignoring.Add("well");
-            ignoring.Add("were");
-            ignoring.Add("what");
-            ignoring.Add("whatever");
-            ignoring.Add("when");
-            ignoring.Add("whence");
-            ignoring.Add("whenever");
-            ignoring.Add("where");
-            ignoring.Add("whereafter");
-            ignoring.Add("whereas");
-            ignoring.Add("whereby");
-            ignoring.Add("wherein");
-            ignoring.Add("whereupon");
-            ignoring.Add("wherever");
-            ignoring.Add("whether");
-            ignoring.Add("which");
-            ignoring.Add("while");
-            ignoring.Add("whither");
-            ignoring.Add("who");
-            ignoring.Add("whoever");
-            ignoring.Add("whole");
-            ignoring.Add("whom");
-            ignoring.Add("whose");
-            ignoring.Add("why");
-            ignoring.Add("will");
-            ignoring.Add("with");
-            ignoring.Add("within");
-            ignoring.Add("without");
-            ignoring.Add("would");
-            ignoring.Add("yes");
-            ignoring.Add("yet");
-            ignoring.Add("you");
-            ignoring.Add("your");
-            ignoring.Add("yours");
-            ignoring.Add("yourself");
-            ignoring.Add("yourselves");
-
-            //do while to chat
+            // Chat loop
             string asking = string.Empty;
             do
             {
-                //ask and prompt
                 Console.Write(name + " : ");
                 asking = Console.ReadLine();
 
             } while (end_chat(asking));
+        }
 
-
-
-        }//end of method
-
-
-        //method to check if exit or chatting
         private Boolean end_chat(string question)
         {
+            // Handle null or empty input
+            if (string.IsNullOrWhiteSpace(question))
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("ChatBot: I didn't quite understand that. Could you rephrase?");
+                Console.ResetColor();
+                return true;
+            }
 
-            //check using the if statement
             if (question.ToLower() == "exit")
             {
-                Console.WriteLine("ChatBot: Bye..");
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("ChatBot: Stay safe online! Goodbye " + "!");
+                Console.ResetColor();
                 return false;
             }
-            else
+
+            string[] find_words = question.Split(' ');
+            bool found = false;
+
+            foreach (string words in find_words)
             {
-                //get the question word by word
-                string[] find_words = question.Split(' ');
+                if (ignoring.Contains(words.ToLower()))
+                    continue;
 
-                //foreach to search the answer and to ignore
-                bool found = false;
-                string message = string.Empty;
-
-                foreach (string words in find_words)
+                foreach (string entry in answers)
                 {
-
-
-
-                    //then check what to ignor and get answer
-                    foreach (string find_answer in answers)
+                    // Split keyword|response
+                    string[] parts = entry.ToString().Split('|');
+                    if (parts.Length == 2)
                     {
-                        //if statement to check if ignored or not
-                        if (find_answer.Contains(words.ToLower()) && !ignoring.Contains(words))
-                        {
+                        string keyword = parts[0];
+                        string response = parts[1];
 
-                            Console.WriteLine(find_answer);
+                        if (words.ToLower().Contains(keyword) || keyword.Contains(words.ToLower()))
+                        {
+                            Console.ForegroundColor = ConsoleColor.Green;
+                            Console.WriteLine("ChatBot: " + response);
+                            Console.ResetColor();
+                            found = true;
+                            break;
                         }
                     }
                 }
-
-
-                return true;
+                if (found) break;
             }
-            }
-        }//end of class
-    }//End of namespace
 
+            // Default fallback
+            if (!found)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("ChatBot: I didn't quite understand that. Could you rephrase?");
+                Console.ResetColor();
+            }
+
+            return true;
+        }
+    }
+}
