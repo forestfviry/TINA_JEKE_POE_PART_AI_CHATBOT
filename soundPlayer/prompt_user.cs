@@ -15,11 +15,11 @@ namespace soundPlayer
         //welcome the user
         public void DisplayWelcomeMessage()
         {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("======================--------------------------------========================");
             Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("                      Welcome to AI Cybersecurity chatbot          ");
-            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("======================--------------------------------========================");
             Console.ResetColor();
         }
